@@ -9,7 +9,7 @@
     <meta name="description" content="Jeremy Arias González, software developer from the Dominican Republic. Web and mobile apps with React, React Native and Angular.">
     <link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
     <link rel="apple-touch-icon" href="IMG/avatar.png">
-    <meta name="theme-color" content="#17A673">
+    <meta name="theme-color" content="#070B18">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jeremy Arias González | Software Developer">
@@ -20,34 +20,27 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="CSS/style.css">
-
-    <script>
-        // Apply saved theme before paint to avoid a flash
-        try {
-            const t = localStorage.getItem("theme");
-            if (t) document.documentElement.dataset.theme = t;
-        } catch (e) {}
-    </script>
 </head>
 
 <body>
     <a class="skip" href="#main">Skip to content</a>
 
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="glow" id="glow" aria-hidden="true"></div>
+
     <header class="topbar">
         <div class="wrap topbar__inner">
-            <a href="#top" class="topbar__name">Jeremy Arias</a>
+            <a href="#top" class="logo" aria-label="Jeremy Arias, back to top">JA<span>.</span></a>
             <nav class="topbar__nav" aria-label="Main">
                 <a href="#work">Projects</a>
                 <a href="#career">Career</a>
-                <a href="#skills">Skills</a>
+                <a href="#skills">Stack</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
-            </button>
+            <a class="btn btn--glow btn--small" href="mailto:jeremyagnz@gmail.com">Let's talk</a>
         </div>
     </header>
 
@@ -56,203 +49,157 @@
         <!-- HERO -->
         <section class="hero wrap" id="top">
             <div class="hero__text">
-                <p class="hero__intro">Software developer from Santo Domingo, Dominican Republic</p>
+                <p class="status"><span class="status__dot"></span>Software developer in Santo Domingo, DR</p>
                 <h1 class="hero__name">Jeremy<br>Arias</h1>
+                <p class="hero__role mono">
+                    <span class="prompt">&gt;</span> <span id="typed">Software Developer</span><span class="caret" aria-hidden="true"></span>
+                </p>
                 <p class="hero__lede">
-                    I design and build web and mobile apps, from software for a bank to products
-                    of my own that people use every day.
+                    I design and build web and mobile apps, from software for a bank to AI-powered
+                    products of my own.
                 </p>
                 <div class="hero__actions">
-                    <a class="btn btn--solid" href="#work">See projects</a>
-                    <a class="btn btn--line" href="mailto:jeremyagnz@gmail.com">Email me</a>
+                    <a class="btn btn--glow" href="#work">See projects</a>
+                    <a class="btn btn--ghost" href="https://github.com/jeremyagnz" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
 
-            <figure class="hero__photo">
-                <img src="IMG/about.jpg" alt="Jeremy Arias González" width="700" height="802">
-            </figure>
+            <div class="portal" aria-hidden="true">
+                <div class="portal__ring"></div>
+                <div class="portal__ring portal__ring--2"></div>
+                <div class="portal__orbit"><span></span></div>
+                <img class="portal__img" src="IMG/jeremy-cutout.png" alt="" width="640" height="640">
+            </div>
+        </section>
 
+        <!-- STATS -->
+        <section class="wrap">
             <dl class="stats">
-                <div><dt>Years building software</dt><dd id="years">7</dd></div>
-                <div><dt>Projects shipped</dt><dd>10+</dd></div>
-                <div><dt>Companies</dt><dd>4</dd></div>
-                <div><dt>Based in</dt><dd>Santo Domingo</dd></div>
+                <div class="panel"><dd><span data-count="7" id="years">7</span>+</dd><dt>Years building software</dt></div>
+                <div class="panel"><dd><span data-count="10">10</span>+</dd><dt>Projects shipped</dt></div>
+                <div class="panel"><dd><span data-count="4">4</span></dd><dt>Companies</dt></div>
+                <div class="panel"><dd><span data-count="3">3</span></dd><dt>Platforms: iOS, Android, web</dt></div>
             </dl>
         </section>
 
+        <!-- MARQUEE -->
+        <div class="marquee" aria-label="Technologies I use">
+            <div class="marquee__track">
+                <span>React</span><span>React Native</span><span>TypeScript</span><span>Angular</span><span>Expo</span><span>Node.js</span><span>Supabase</span><span>Firebase</span><span>AI APIs</span><span>Figma</span><span>Netlify</span><span>SQL Server</span>
+                <span aria-hidden="true">React</span><span aria-hidden="true">React Native</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Angular</span><span aria-hidden="true">Expo</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">AI APIs</span><span aria-hidden="true">Figma</span><span aria-hidden="true">Netlify</span><span aria-hidden="true">SQL Server</span>
+            </div>
+        </div>
+
         <!-- WORK -->
         <section class="section wrap" id="work">
-            <h2 class="section__title">Selected projects</h2>
+            <div class="section__head">
+                <h2 class="section__title">Selected projects</h2>
+                <p class="section__lede">Products I designed, built and shipped.</p>
+            </div>
 
-            <article class="feature" id="jzsoftball">
-                <a class="feature__media" href="https://jzsoftball.com" target="_blank" rel="noopener">
-                    <img src="IMG/jzsoftball.jpg" alt="JzSoftball app screens: home, live game scoring and player profile" loading="lazy" width="1400" height="900">
-                </a>
-                <div class="feature__body">
-                    <h3 class="feature__title">JzSoftball</h3>
-                    <p>
-                        A sports statistics app for iOS, Android and the web. Teams record games live
-                        and every player gets a profile with season stats and charts.
-                    </p>
-                    <ul class="tags" aria-label="Built with">
-                        <li>React Native</li>
-                        <li>Expo</li>
-                        <li>TypeScript</li>
-                        <li>Supabase</li>
-                    </ul>
-                    <a class="btn btn--solid" href="https://jzsoftball.com" target="_blank" rel="noopener">Open JzSoftball</a>
-                </div>
-            </article>
+            <div class="projects">
+                <article class="card card--tilt reveal" id="jzsoftball">
+                    <a class="card__media" href="https://jzsoftball.com" target="_blank" rel="noopener" tabindex="-1">
+                        <img src="IMG/jzsoftball.jpg" alt="JzSoftball app screens: home, live game scoring and player profile" loading="lazy" width="1400" height="900">
+                    </a>
+                    <div class="card__body">
+                        <p class="card__kind mono">Mobile and web app</p>
+                        <h3 class="card__title">JzSoftball</h3>
+                        <p>Sports statistics for iOS, Android and the web. Teams record games live and every player gets a profile with season stats and charts.</p>
+                        <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li></ul>
+                        <a class="link" href="https://jzsoftball.com" target="_blank" rel="noopener">Open JzSoftball</a>
+                    </div>
+                </article>
 
-            <article class="feature feature--flip" id="chequealoai">
-                <a class="feature__media" href="https://chequealoai.netlify.app" target="_blank" rel="noopener">
-                    <img src="IMG/chequealoai.jpg" alt="ChequealoAI homepage with a box to paste a news claim" loading="lazy" width="1400" height="900">
-                </a>
-                <div class="feature__body">
-                    <h3 class="feature__title">ChequealoAI</h3>
-                    <p>
-                        Paste a headline or claim and get a verdict in seconds. It checks official
-                        Dominican sources and trusted media with AI, free and without signing up.
-                    </p>
-                    <ul class="tags" aria-label="Built with">
-                        <li>JavaScript</li>
-                        <li>AI</li>
-                        <li>Netlify</li>
-                    </ul>
-                    <a class="btn btn--solid" href="https://chequealoai.netlify.app" target="_blank" rel="noopener">Open ChequealoAI</a>
-                </div>
-            </article>
+                <article class="card card--tilt reveal" id="chequealoai">
+                    <a class="card__media" href="https://chequealoai.netlify.app" target="_blank" rel="noopener" tabindex="-1">
+                        <img src="IMG/chequealoai.jpg" alt="ChequealoAI homepage with a box to paste a news claim" loading="lazy" width="1400" height="900">
+                    </a>
+                    <div class="card__body">
+                        <p class="card__kind mono">AI web platform</p>
+                        <h3 class="card__title">ChequealoAI</h3>
+                        <p>Paste a headline or claim and get a verdict in seconds, checked with AI against official Dominican sources and trusted media.</p>
+                        <ul class="chips"><li>JavaScript</li><li>AI</li><li>Netlify</li></ul>
+                        <a class="link" href="https://chequealoai.netlify.app" target="_blank" rel="noopener">Open ChequealoAI</a>
+                    </div>
+                </article>
+            </div>
 
             <h3 class="sub">Earlier projects</h3>
             <ul class="earlier">
-                <li>
-                    <a href="https://jz-paisesapp.netlify.app/" target="_blank" rel="noopener">
-                        <span class="earlier__name">Countries App</span>
-                        <span class="earlier__desc">Browse country data from a REST API</span>
-                        <span class="earlier__go" aria-hidden="true">Open</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://jeremyagnz.github.io/ApiMovie/" target="_blank" rel="noopener">
-                        <span class="earlier__name">Movies App</span>
-                        <span class="earlier__desc">Search movies with a public movies API</span>
-                        <span class="earlier__go" aria-hidden="true">Open</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://jeremyagnz.github.io/Comida-INC/" target="_blank" rel="noopener">
-                        <span class="earlier__name">Comida INC</span>
-                        <span class="earlier__desc">Landing page for a food business</span>
-                        <span class="earlier__go" aria-hidden="true">Open</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://jeremyagnz.github.io/ToDoList/" target="_blank" rel="noopener">
-                        <span class="earlier__name">To Do List</span>
-                        <span class="earlier__desc">Task manager interface design</span>
-                        <span class="earlier__go" aria-hidden="true">Open</span>
-                    </a>
-                </li>
+                <li><a href="https://jz-paisesapp.netlify.app/" target="_blank" rel="noopener"><span class="earlier__name">Countries App</span><span class="earlier__desc">Country data from a REST API</span><span class="earlier__go mono">open</span></a></li>
+                <li><a href="https://jeremyagnz.github.io/ApiMovie/" target="_blank" rel="noopener"><span class="earlier__name">Movies App</span><span class="earlier__desc">Movie search with a public API</span><span class="earlier__go mono">open</span></a></li>
+                <li><a href="https://jeremyagnz.github.io/Comida-INC/" target="_blank" rel="noopener"><span class="earlier__name">Comida INC</span><span class="earlier__desc">Landing page for a food business</span><span class="earlier__go mono">open</span></a></li>
+                <li><a href="https://jeremyagnz.github.io/ToDoList/" target="_blank" rel="noopener"><span class="earlier__name">To Do List</span><span class="earlier__desc">Task manager interface design</span><span class="earlier__go mono">open</span></a></li>
             </ul>
         </section>
 
         <!-- CAREER -->
         <section class="section wrap" id="career">
-            <h2 class="section__title">Career</h2>
+            <div class="section__head">
+                <h2 class="section__title">Career</h2>
+            </div>
             <div class="career">
-                <div class="career__col">
+                <div class="panel reveal">
                     <h3 class="sub">Work</h3>
                     <ol class="timeline">
-                        <li>
-                            <span class="timeline__years">2022 to now</span>
-                            <strong>Software Developer</strong>
-                            <span>Banco Motor Crédito</span>
-                        </li>
-                        <li>
-                            <span class="timeline__years">2021 to 2022</span>
-                            <strong>Frontend Developer</strong>
-                            <span>Sanztech</span>
-                        </li>
-                        <li>
-                            <span class="timeline__years">2018 to 2021</span>
-                            <strong>Corporate Representative</strong>
-                            <span>Claro</span>
-                        </li>
+                        <li><span class="mono">2022 to now</span><strong>Software Developer</strong><span>Banco Motor Crédito</span></li>
+                        <li><span class="mono">2021 to 2022</span><strong>Frontend Developer</strong><span>Sanztech</span></li>
+                        <li><span class="mono">2018 to 2021</span><strong>Corporate Representative</strong><span>Claro</span></li>
                     </ol>
                 </div>
-                <div class="career__col">
+                <div class="panel reveal">
                     <h3 class="sub">Education</h3>
                     <ol class="timeline">
-                        <li>
-                            <span class="timeline__years">2019 to now</span>
-                            <strong>Software Engineering</strong>
-                            <span>UNAPEC</span>
-                        </li>
-                        <li>
-                            <span class="timeline__years">2016 to 2018</span>
-                            <strong>Software Development Technician</strong>
-                            <span>ITLA</span>
-                        </li>
+                        <li><span class="mono">2019 to now</span><strong>Software Engineering</strong><span>UNAPEC</span></li>
+                        <li><span class="mono">2016 to 2018</span><strong>Software Development Technician</strong><span>ITLA</span></li>
                     </ol>
-                    <p class="note">
-                        CV available on request through
-                        <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" rel="noopener">LinkedIn</a>
-                        or <a href="mailto:jeremyagnz@gmail.com">email</a>.
-                    </p>
+                    <p class="note">CV available on request through <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" rel="noopener">LinkedIn</a> or <a href="mailto:jeremyagnz@gmail.com">email</a>.</p>
                 </div>
             </div>
         </section>
 
-        <!-- SKILLS -->
+        <!-- STACK -->
         <section class="section wrap" id="skills">
-            <h2 class="section__title">Skills</h2>
-            <div class="skills">
-                <div>
+            <div class="section__head">
+                <h2 class="section__title">Stack</h2>
+            </div>
+            <div class="stack">
+                <div class="panel reveal">
                     <h3 class="sub">Frontend and mobile</h3>
-                    <p>React, React Native, Expo, Angular, TypeScript, JavaScript, HTML and CSS</p>
+                    <ul class="chips"><li>React</li><li>React Native</li><li>Expo</li><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
                 </div>
-                <div>
+                <div class="panel reveal">
                     <h3 class="sub">Backend and data</h3>
-                    <p>Node.js, PHP, Supabase, Firebase, SQL Server</p>
+                    <ul class="chips"><li>Node.js</li><li>PHP</li><li>Supabase</li><li>Firebase</li><li>SQL Server</li></ul>
                 </div>
-                <div>
+                <div class="panel reveal">
                     <h3 class="sub">Design and shipping</h3>
-                    <p>Figma, Photoshop, Netlify, GitHub, App Store and Play Store releases</p>
+                    <ul class="chips"><li>Figma</li><li>Photoshop</li><li>GitHub</li><li>Netlify</li><li>App Store</li><li>Play Store</li></ul>
                 </div>
             </div>
         </section>
 
         <!-- TESTIMONIALS -->
         <section class="section wrap" id="words">
-            <h2 class="section__title">What people say</h2>
+            <div class="section__head">
+                <h2 class="section__title">What people say</h2>
+            </div>
             <div class="quotes">
-                <figure class="quote">
-                    <blockquote>
-                        I was impressed with Jeremy's ability to understand our business needs and
-                        translate them into functional software, and with how well he adapted when
-                        requirements changed.
-                    </blockquote>
-                    <figcaption>
-                        <img src="IMG/Carlos.jpg" alt="" width="48" height="48" loading="lazy">
-                        <span><strong>Carlos F. Díaz</strong> Coworker</span>
-                    </figcaption>
+                <figure class="panel quote reveal">
+                    <blockquote>I was impressed with Jeremy's ability to understand our business needs and translate them into functional software, and with how well he adapted when requirements changed.</blockquote>
+                    <figcaption><img src="IMG/Carlos.jpg" alt="" width="48" height="48"><span><strong>Carlos F. Díaz</strong>Coworker</span></figcaption>
                 </figure>
-                <figure class="quote">
-                    <blockquote>
-                        A talented developer committed to high-quality results. His attention to detail,
-                        problem solving and creativity make him an asset to any team.
-                    </blockquote>
-                    <figcaption>
-                        <img src="IMG/jeri.jpg" alt="" width="48" height="48" loading="lazy">
-                        <span><strong>Jerissa Medina</strong> Client</span>
-                    </figcaption>
+                <figure class="panel quote reveal">
+                    <blockquote>A talented developer committed to high-quality results. His attention to detail, problem solving and creativity make him an asset to any team.</blockquote>
+                    <figcaption><img src="IMG/jeri.jpg" alt="" width="48" height="48"><span><strong>Jerissa Medina</strong>Client</span></figcaption>
                 </figure>
             </div>
         </section>
 
         <!-- CONTACT -->
         <section class="contact wrap" id="contact">
-            <h2 class="contact__title">Have a project in mind?</h2>
+            <p class="mono contact__kicker">Have a project in mind?</p>
             <a class="contact__mail" href="mailto:jeremyagnz@gmail.com">jeremyagnz@gmail.com</a>
             <ul class="contact__list">
                 <li><a href="tel:+18299627900">829-962-7900</a></li>
@@ -264,7 +211,7 @@
     </main>
 
     <footer class="footer wrap">
-        <p>&copy; <span id="year">2026</span> Jeremy Arias González, Santo Domingo</p>
+        <p>&copy; <span id="year">2026</span> Jeremy Arias González. Built from Santo Domingo.</p>
     </footer>
 
     <script src="js/main.js"></script>
