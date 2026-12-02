@@ -6,21 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Jeremy Arias González | Software Developer</title>
-    <meta name="description" content="Jeremy Arias González, software developer from the Dominican Republic. Builder of JzSoftball, a softball stats app for iOS, Android and web, and ChequealoAI, an AI news verification platform.">
+    <meta name="description" content="Jeremy Arias González, software developer from the Dominican Republic. Web and mobile apps with React, React Native and Angular.">
     <link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
     <link rel="apple-touch-icon" href="IMG/avatar.png">
-    <meta name="theme-color" content="#0F1E33">
+    <meta name="theme-color" content="#17A673">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jeremy Arias González | Software Developer">
-    <meta property="og:description" content="Software developer from the Dominican Republic. Builder of JzSoftball and ChequealoAI.">
+    <meta property="og:description" content="Software developer from the Dominican Republic. Web and mobile apps with React, React Native and Angular.">
     <meta property="og:url" content="https://jeremyagnz.github.io/JeremyagnzPage/">
     <meta property="og:image" content="https://jeremyagnz.github.io/JeremyagnzPage/IMG/og-image.jpg">
     <meta name="twitter:card" content="summary">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="CSS/style.css">
 
@@ -40,7 +40,7 @@
         <div class="wrap topbar__inner">
             <a href="#top" class="topbar__name">Jeremy Arias</a>
             <nav class="topbar__nav" aria-label="Main">
-                <a href="#work">Work</a>
+                <a href="#work">Projects</a>
                 <a href="#career">Career</a>
                 <a href="#skills">Skills</a>
                 <a href="#contact">Contact</a>
@@ -59,48 +59,30 @@
                 <p class="hero__intro">Software developer from Santo Domingo, Dominican Republic</p>
                 <h1 class="hero__name">Jeremy<br>Arias</h1>
                 <p class="hero__lede">
-                    I build web and mobile apps that people use every day. Right now that means
-                    <a href="#jzsoftball">JzSoftball</a>, a stats app for softball teams, and
-                    <a href="#chequealoai">ChequealoAI</a>, a fact checker for Dominican news.
+                    I design and build web and mobile apps, from software for a bank to products
+                    of my own that people use every day.
                 </p>
                 <div class="hero__actions">
-                    <a class="btn btn--solid" href="#work">See my work</a>
+                    <a class="btn btn--solid" href="#work">See projects</a>
                     <a class="btn btn--line" href="mailto:jeremyagnz@gmail.com">Email me</a>
                 </div>
             </div>
 
-            <div class="hero__ball" aria-hidden="true">
-                <div class="ball">
-                    <img src="IMG/jeremy-cutout.png" alt="" width="640" height="640">
-                </div>
-                <svg class="seams" viewBox="0 0 400 400">
-                    <path class="seam" d="M62 70 C 118 150, 118 250, 62 330" />
-                    <path class="seam" d="M338 70 C 282 150, 282 250, 338 330" />
-                </svg>
-            </div>
+            <figure class="hero__photo">
+                <img src="IMG/about.jpg" alt="Jeremy Arias González" width="700" height="802">
+            </figure>
 
-            <!-- Career line, written like a box score -->
-            <div class="boxscore" role="table" aria-label="Career summary">
-                <div class="boxscore__row boxscore__head" role="row">
-                    <span role="columnheader">Player</span>
-                    <span role="columnheader" title="Years of experience">YRS</span>
-                    <span role="columnheader" title="Completed projects">PRJ</span>
-                    <span role="columnheader" title="Companies">CO</span>
-                    <span role="columnheader" title="Apps live in stores">APP</span>
-                </div>
-                <div class="boxscore__row" role="row">
-                    <span role="cell">J. Arias, dev</span>
-                    <span role="cell" id="years">7</span>
-                    <span role="cell">10+</span>
-                    <span role="cell">4</span>
-                    <span role="cell">1</span>
-                </div>
-            </div>
+            <dl class="stats">
+                <div><dt>Years building software</dt><dd id="years">7</dd></div>
+                <div><dt>Projects shipped</dt><dd>10+</dd></div>
+                <div><dt>Companies</dt><dd>4</dd></div>
+                <div><dt>Based in</dt><dd>Santo Domingo</dd></div>
+            </dl>
         </section>
 
         <!-- WORK -->
         <section class="section wrap" id="work">
-            <h2 class="section__title">Work</h2>
+            <h2 class="section__title">Selected projects</h2>
 
             <article class="feature" id="jzsoftball">
                 <a class="feature__media" href="https://jzsoftball.com" target="_blank" rel="noopener">
@@ -109,9 +91,8 @@
                 <div class="feature__body">
                     <h3 class="feature__title">JzSoftball</h3>
                     <p>
-                        A stats app for softball teams on iOS, Android and the web. Coaches score games
-                        live pitch by pitch, and every player gets a profile with batting average, OBP,
-                        slugging and hits per game.
+                        A sports statistics app for iOS, Android and the web. Teams record games live
+                        and every player gets a profile with season stats and charts.
                     </p>
                     <ul class="tags" aria-label="Built with">
                         <li>React Native</li>
