@@ -901,21 +901,33 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote {
     to { opacity: 1; transform: none; }
 }
 
+/* Reduced motion (for example Windows with "Animation effects" off):
+   keep slow ambient motion, drop the big moves */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
     html {
         scroll-behavior: auto;
     }
 
+    .hero__text > *,
+    .portal {
+        animation: none;
+    }
+
+    .portal__ring { animation-duration: 24s; }
+    .portal__ring--2 { animation-duration: 36s; }
+    .portal__orbit { animation-duration: 18s; }
+    .marquee__track { animation-duration: 70s; }
+
     .js .reveal {
         opacity: 1;
         transform: none;
+        transition: none;
+    }
+
+    .card,
+    .card__media img,
+    .earlier a {
+        transition: none;
     }
 }
 
