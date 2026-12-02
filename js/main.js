@@ -19,8 +19,8 @@ const finePointer = window.matchMedia("(pointer: fine)").matches;
     points = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25 * dpr,
-      vy: (Math.random() - 0.5) * 0.25 * dpr,
+      vx: (Math.random() - 0.5) * (reduceMotion ? 0.2 : 0.4) * dpr,
+      vy: (Math.random() - 0.5) * (reduceMotion ? 0.2 : 0.4) * dpr,
       r: (Math.random() * 1.4 + 0.6) * dpr,
     }));
   }
@@ -30,14 +30,20 @@ const finePointer = window.matchMedia("(pointer: fine)").matches;
     const linkDist = 140 * dpr;
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
-      if (!reduceMotion) {
-        // gentle pull toward the cursor
+      {
+        // gentle pull toward the cursor (skipped when reduced motion is on)
+        if (!reduceMotion) {
         const dxm = mouse.x - p.x, dym = mouse.y - p.y;
         const dm = Math.hypot(dxm, dym);
         if (dm < 180 * dpr) {
           p.vx += (dxm / dm) * 0.012 * dpr;
           p.vy += (dym / dm) * 0.012 * dpr;
         }
+        }
+        // keep a minimum drift so the field never freezes
+        const speed = Math.hypot(p.vx, p.vy);
+        const min = (reduceMotion ? 0.08 : 0.15) * dpr;
+        if (speed < min) { p.vx *= 1.05; p.vy *= 1.05; }
         p.vx *= 0.99;
         p.vy *= 0.99;
         p.x += p.vx;
@@ -63,7 +69,7 @@ const finePointer = window.matchMedia("(pointer: fine)").matches;
         }
       }
     }
-    if (!reduceMotion) requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
 
   window.addEventListener("resize", resize);
@@ -86,7 +92,7 @@ if (glow && finePointer && !reduceMotion) {
 /* ---------- Typed roles ---------- */
 (function typed() {
   const el = document.getElementById("typed");
-  if (!el || reduceMotion) return;
+  if (!el) return;
   const roles = ["Software Developer", "Mobile apps with React Native", "Web apps with React and Angular", "AI-powered products"];
   let r = 0, i = roles[0].length, deleting = true;
   function tick() {
