@@ -15,8 +15,18 @@
     <link rel="stylesheet" href="CSS/style.css">
 
     <title>Jeremy Arias González ♛</title>
-    <meta name="description" content="Portfolio of Jeremy Arias González - Frontend Developer specializing in React, Angular, UI/UX Design, and modern web technologies.">
+    <meta name="description" content="Portfolio of Jeremy Arias González - Software Developer from the Dominican Republic specializing in React, Angular, UI/UX design and modern web apps like JzSoftball and ChequealoAI.">
     <link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
+    <link rel="apple-touch-icon" href="IMG/avatar.png">
+    <meta name="theme-color" content="#29b17d">
+
+    <!-- OPEN GRAPH / SOCIAL PREVIEW -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jeremy Arias González | Software Developer">
+    <meta property="og:description" content="Software developer from the Dominican Republic. React, Angular, web apps and AI-powered projects like JzSoftball and ChequealoAI.">
+    <meta property="og:url" content="https://jeremyagnz.github.io/JeremyagnzPage/">
+    <meta property="og:image" content="https://jeremyagnz.github.io/JeremyagnzPage/IMG/og-image.jpg">
+    <meta name="twitter:card" content="summary">
 </head>
 
 <body>
@@ -51,7 +61,7 @@
                     </li>
                     <li class="nav__item">
                         <a href="#portfolio" class="nav__link">
-                            <i class="uil uil-scenery nav__icon"></i> Portafolio
+                            <i class="uil uil-scenery nav__icon"></i> Portfolio
                         </a>
                     </li>
                     <li class="nav__item">
@@ -84,12 +94,12 @@
             <div class="home__container container grid">
                 <div class="home__content grid">
                     <div class="home__social">
-                        <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank"
+                        <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" rel="noopener"
                             class="home__social-icon">
                             <i class="uil uil-linkedin-alt"></i>
                         </a>
 
-                        <a href="https://github.com/jeremyagnz" target="_blank" class="home__social-icon">
+                        <a href="https://github.com/jeremyagnz" target="_blank" rel="noopener" class="home__social-icon">
                             <i class="uil uil-github-alt"></i>
                         </a>
                     </div>
@@ -108,16 +118,17 @@
                             165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
                             129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
                             -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                                <image class="home__blob-img" x='-25' y='3' xlink:href="IMG/MainPhoto.png" transform = "scale(1.3)" />
+                                <image class="home__blob-img" x="-12" y="-4" width="214" height="214" href="IMG/jeremy-cutout.png" xlink:href="IMG/jeremy-cutout.png" />
                             </g>
                         </svg>
                     </div>
 
                     <div class="home__data">
                         <h1 class="home__title">Hi, I'm Jeremy</h1>
-                        <h3 class="home__subtitle">Frontend Developer</h3>
+                        <h3 class="home__subtitle">Software Developer</h3>
                         <p class="home__description">
-                            Young man passionate about programming and new knowledge.
+                            Software developer from the Dominican Republic. I build web apps with
+                            React and Angular — from sports stats platforms to AI-powered tools.
                         </p>
                         <a href="#contact" class="button button--flex button--about">
                             Contact Me <i class="uil uil-message button__icon "></i>
@@ -142,7 +153,7 @@
             <span class="section__subtitle">My introduction</span>
 
             <div class="about__container container grid">
-                <img src="IMG/abottt.jpeg" alt="Jeremy Arias González portrait photo" class="about__img">
+                <img src="IMG/about.jpg" alt="Jeremy Arias González portrait photo" class="about__img" loading="lazy">
 
                 <div class="about__data">
                     <p class="about__description">
@@ -151,8 +162,10 @@
                         <br>
                         <br>
 
-                        I closely follow the latest trends in technology, such as artificial intelligence, virtual and
-                        augmented reality, and cloud computing.
+                        I closely follow the latest trends in technology, such as artificial intelligence and cloud
+                        computing, and I apply them in my own products: <strong>JzSoftball</strong>, a softball
+                        statistics app, and <strong>ChequealoAI</strong>, an AI-powered news verification platform
+                        for the Dominican Republic.
                     </p>
 
                     <div class="about__info">
@@ -175,7 +188,7 @@
                         <p class="cv__message">
                             <i class="uil uil-file-lock-alt"></i>
                             CV available upon request. Please reach out via 
-                            <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" class="cv__link">LinkedIn</a> 
+                            <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" rel="noopener" class="cv__link">LinkedIn</a> 
                             or <a href="#contact" class="cv__link">direct message</a>.
                         </p>
                     </div>
@@ -400,7 +413,7 @@
 
 
                     </div>
-                </div>
+
                 <!-- QUALIFICATION CONTENT 2-->
                 <div class="qualification__content" data-content id="Work">
                     <!-- QUALIFICATION 3-->
@@ -455,8 +468,7 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
+                </div>
             </div>
         </section>
 
@@ -599,11 +611,51 @@
 
         <!-- PORTFOLIO -->
         <section class="portfolio section" id="portfolio">
-            <h2 class="section__title">Portafolio</h2>
+            <h2 class="section__title">Portfolio</h2>
             <span class="section__subtitle">Most recent work</span>
 
             <div class="portfolio__container container swiper-container swiper">
                 <div class="swiper-wrapper">
+                    <!-- PORTFOLIO: JZSOFTBALL -->
+                    <div class="portfolio__content grid swiper-slide">
+                        <img src="IMG/jzsoftball.svg" alt="JzSoftball softball statistics app preview" class="portfolio__img" loading="lazy">
+
+                        <div class="portfolio__data">
+                            <h3 class="portfolio__title">JzSoftball</h3>
+                            <p class="portfolio__description">Softball statistics web app for teams: player stats,
+                                averages and leaderboards. Installable on mobile.</p>
+                            <div class="portfolio__tags">
+                                <span class="portfolio__tag">React</span>
+                                <span class="portfolio__tag">PWA</span>
+                                <span class="portfolio__tag">Stats</span>
+                            </div>
+                            <a href="https://jzsoftball.com" target="_blank" rel="noopener"
+                                class="button button--flex button--small portfolio__button">
+                                Live Demo <i class="uil uil-arrow-right button__icon"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- PORTFOLIO: CHEQUEALOAI -->
+                    <div class="portfolio__content grid swiper-slide">
+                        <img src="IMG/chequealoai.svg" alt="ChequealoAI news verification platform preview" class="portfolio__img" loading="lazy">
+
+                        <div class="portfolio__data">
+                            <h3 class="portfolio__title">ChequealoAI</h3>
+                            <p class="portfolio__description">AI-powered news verification platform focused on the
+                                Dominican Republic.</p>
+                            <div class="portfolio__tags">
+                                <span class="portfolio__tag">React</span>
+                                <span class="portfolio__tag">AI</span>
+                                <span class="portfolio__tag">Netlify</span>
+                            </div>
+                            <a href="https://chequealoai.netlify.app" target="_blank" rel="noopener"
+                                class="button button--flex button--small portfolio__button">
+                                Live Demo <i class="uil uil-arrow-right button__icon"></i>
+                            </a>
+                        </div>
+                    </div>
+
                     <!-- PORTAFOLIO 1 -->
                     <div class="portfolio__content grid swiper-slide">
                         <img src="IMG/comidaINC.png" alt="Food Landing Page project screenshot" class="portfolio__img">
@@ -611,8 +663,8 @@
 
                         <div class="portfolio__data">
                             <h3 class="portfolio__title">Food Landing Page</h3>
-                            <p class="portfolio__description">User friendly food page</p> <br>
-                            <a href="https://jeremyagnz.github.io/Comida-INC/" target="_blank"
+                            <p class="portfolio__description">User friendly food page</p>
+                            <a href="https://jeremyagnz.github.io/Comida-INC/" target="_blank" rel="noopener"
                                 class="button button--flex button--small portfolio__button ">
                                 Live Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
@@ -626,37 +678,23 @@
 
                         <div class="portfolio__data">
                             <h3 class="portfolio__title">To Do List</h3>
-                            <p class="portfolio__description">Only Web Design</p> <br>
-                            <a href="https://jeremyagnz.github.io/ToDoList/" target="_blank"
+                            <p class="portfolio__description">Task manager web design</p>
+                            <a href="https://jeremyagnz.github.io/ToDoList/" target="_blank" rel="noopener"
                                 class="button button--flex button--small portfolio__button">
                                 Live Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- PORTAFOLIO 2 -->
-                    <div class="portfolio__content grid swiper-slide">
-                        <img src="IMG/comidaINCpng.png" alt="Food landing page alternative view" class="portfolio__img">
-
-
-                        <div class="portfolio__data">
-                            <h3 class="portfolio__title">Landing Page</h3>
-                            <p class="portfolio__description">User friendly food page</p> <br>
-                            <a href="https://jeremyagnz.github.io/Comida-INC/" target="_blank" 
-                                class="button button--flex button--small portfolio__button">
-                                Live Demo <i class="uil uil-arrow-right button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
 
                     <div class="portfolio__content grid swiper-slide">
                         <img src="IMG/ApiMovie.png" alt="Movies API web application screenshot" class="portfolio__img">
 
 
                         <div class="portfolio__data">
-                            <h3 class="portfolio__title">Web Design</h3>
-                            <p class="portfolio__description">Movies API</p> <br>
-                            <a href="https://jeremyagnz.github.io/ApiMovie/" target="_blank"  
+                            <h3 class="portfolio__title">Movies App</h3>
+                            <p class="portfolio__description">Movie search powered by a public movies API</p>
+                            <a href="https://jeremyagnz.github.io/ApiMovie/" target="_blank" rel="noopener"
                                 class="button button--flex button--small portfolio__button">
                                 Live Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
@@ -667,9 +705,9 @@
                         <img src="IMG/countries.png" alt="Countries API web application screenshot" class="portfolio__img">
                         
                         <div class="portfolio__data">
-                            <h3 class="portfolio__title">Web Design</h3>
-                            <p class="portfolio__description">Countries API</p> <br>
-                            <a href="https://jz-paisesapp.netlify.app/"   target="_blank" 
+                            <h3 class="portfolio__title">Countries App</h3>
+                            <p class="portfolio__description">Explore countries data from a REST API</p>
+                            <a href="https://jz-paisesapp.netlify.app/" target="_blank" rel="noopener"rel="noopener"
                                 class="button button--flex button--small portfolio__button">
                                 Live Demo <i class="uil uil-arrow-right button__icon"></i>
                             </a>
@@ -698,7 +736,7 @@
             <div class="project__bg">
                 <div class="project__container container grid">
                     <div class="project__data">
-                        <h2 class="project__title">You have a new project</h2>
+                        <h2 class="project__title">Have a new project in mind?</h2>
                         <p class="project__description">For quotes or inquiries about my services</p>
                         <a href="#contact" class="button button--flex button--white">
                             Contact Me
@@ -706,7 +744,7 @@
                         </a>
                     </div>
 
-                    <img src="IMG/MainPhoto.png" alt="Jeremy Arias González profile photo" class="project__img">
+                    <img src="IMG/jeremy-cutout.png" alt="Jeremy Arias González profile photo" class="project__img" loading="lazy">
                 </div>
             </div>
         </section>
@@ -715,7 +753,7 @@
         <!-- TESTIMONIAL -->
         <section class="testimonial section">
             <h2 class="section__title">Testimonial</h2>
-            <span class="section__subtitle">My client saying</span>
+            <span class="section__subtitle">What people say</span>
 
             <div class="testimonial__container container swiper">
                 <div class="swiper-wrapper">
@@ -767,7 +805,7 @@
                             </div>
                         </div>
 
-                        <p class="testimonl__description">I highly recommend Jeremy Arias for any software
+                        <p class="testimonial__description">I highly recommend Jeremy Arias for any software
                             development projects. He is a talented and skilled developer who is committed to
                             delivering high-quality results.
                             <br>
@@ -797,7 +835,7 @@
                         <i class="uil uil-phone contact__icon"></i>
                         <div>
                             <h3 class="contact__title">Call me</h3>
-                            <span class="contact__subtitle">829-962-7900</span>
+                            <a href="tel:+18299627900" class="contact__subtitle">829-962-7900</a>
                         </div>
                     </div>
         
@@ -805,7 +843,7 @@
                         <i class="uil uil-envelope contact__icon"></i>
                         <div>
                             <h3 class="contact__title">Email</h3>
-                            <span class="contact__subtitle">Jeremyagnz@gmail.com</span>
+                            <a href="mailto:jeremyagnz@gmail.com" class="contact__subtitle">jeremyagnz@gmail.com</a>
                         </div>
                     </div>
         
@@ -834,8 +872,7 @@
                         </div>
                         <div class="contact__content">
                             <label for="message" class="contact__label">Message</label>
-                            <textarea id="message" cols="0" rows="7" class="contact__input" required>   
-                            </textarea>
+                            <textarea id="message" cols="0" rows="7" class="contact__input" required></textarea>
                         </div>
         
                         <div>
@@ -857,7 +894,7 @@
             <div class="footer__container container grid">
                 <div>
                     <h1 class="footer__title">Jeremy</h1>
-                    <span class="footer__subtitle">Frontend Developer</span>
+                    <span class="footer__subtitle">Software Developer</span>
                 </div>
 
                 <ul class="footer__links">
@@ -874,13 +911,13 @@
 
                 <div class="footer__socials">
 
-                    <a href="https://www.instagram.com/jeremyagnz/" target="_blank" class="footer__social">
+                    <a href="https://www.instagram.com/jeremyagnz/" target="_blank" rel="noopener" aria-label="Instagram" class="footer__social">
                         <i class="uil uil-instagram"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" class="footer__social">
+                    <a href="https://www.linkedin.com/in/jeremy-arias-9915b3218/" target="_blank" rel="noopener" class="footer__social">
                         <i class="uil uil-linkedin-alt"></i>
                     </a>
-                    <a href="https://github.com/jeremyagnz" target="_blank" class="footer__social">
+                    <a href="https://github.com/jeremyagnz" target="_blank" rel="noopener" class="footer__social">
                         <i class="uil uil-github-alt"></i>
                     </a>
 
@@ -888,7 +925,7 @@
                 </div>
             </div>
 
-            <p class="footer__copy">&#169; Jeagnz. All right reserved</p>
+            <p class="footer__copy">&#169; <span id="year">2026</span> Jeagnz. All rights reserved</p>
         </div>
     </footer>
 

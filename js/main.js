@@ -101,7 +101,7 @@ let swiperPortfolio = new Swiper(".portfolio__container", {
     prevEl: ".swiper-button-prev",
   },
   pagination: {
-    el: ".swiper-pagination",
+    el: ".portfolio__container .swiper-pagination",
     clickable: true,
   },
   /* mousewheel: true,
@@ -115,7 +115,7 @@ let swiperTestimonial = new Swiper(".testimonial__container", {
   spaceBetween: 48,
 
   pagination: {
-    el: ".swiper-pagination",
+    el: ".swiper-pagination-testimonial",
     clickable: true,
     dynamicBullets: true,
   },
@@ -262,3 +262,7 @@ function incrementYears() {
 }
 
 const interval = setInterval(incrementYears, incrementSpeed);
+
+/* FOOTER YEAR */
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

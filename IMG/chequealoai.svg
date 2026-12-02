@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Poppins, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="520" rx="18" fill="#0F172A"/>
+  <circle cx="700" cy="70" r="160" fill="#29b17d" opacity=".12"/>
+  <g transform="translate(88 96)">
+    <circle r="36" fill="#29b17d"/>
+    <path d="M-15 1 l10 10 l20 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="142" y="92" fill="#fff" font-size="40" font-weight="700">ChequealoAI</text>
+  <text x="143" y="122" fill="#94A3B8" font-size="18">Verificación de noticias con IA · República Dominicana</text>
+  <rect x="48" y="170" width="704" height="64" rx="32" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <text x="80" y="210" fill="#64748B" font-size="18">Pega una noticia o un enlace para verificar…</text>
+  <rect x="616" y="180" width="124" height="44" rx="22" fill="#29b17d"/>
+  <text x="678" y="208" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">Chequear</text>
+  <g font-size="16" font-weight="700">
+    <rect x="48" y="262" width="704" height="96" rx="14" fill="#1E293B"/>
+    <rect x="72" y="286" width="96" height="30" rx="15" fill="#16A34A"/><text x="120" y="307" fill="#fff" text-anchor="middle">VERDADERO</text>
+    <rect x="72" y="328" width="420" height="10" rx="5" fill="#475569"/>
+    <rect x="190" y="296" width="300" height="12" rx="6" fill="#CBD5E1"/>
+    <rect x="48" y="374" width="704" height="96" rx="14" fill="#1E293B"/>
+    <rect x="72" y="398" width="96" height="30" rx="15" fill="#DC2626"/><text x="120" y="419" fill="#fff" text-anchor="middle">FALSO</text>
+    <rect x="72" y="440" width="380" height="10" rx="5" fill="#475569"/>
+    <rect x="190" y="408" width="260" height="12" rx="6" fill="#CBD5E1"/>
+  </g>
+</svg>
